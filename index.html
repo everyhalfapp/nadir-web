@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NADIR · 나디르 관측소</title>
+<link rel="icon" href="data:,">
+<style>
+/* Layout: keep the controls on the shaded side of the Northlock panorama. */
+/* single-theme: observation deck markings and the film title. */
+:root {
+  color-scheme: dark;
+  --bg: #090f14;
+  --surface: #101b22ed;
+  --ink: #edf3f3;
+  --muted: #c4d7da;
+  --line: #c1d6da54;
+  --accent: #ffbd81;
+  --nadir-ivory: rgb(253,249,241);
+  --nadir-gold: rgb(255,210,145);
+  --shadow: rgb(3 10 16 / .96);
+  --veil: rgb(3 10 16 / .68);
+  --air: rgb(3 10 16 / .1);
+  --body: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --data: Consolas, "SFMono-Regular", monospace;
+  --small: .875rem;
+  --copy: 1rem;
+  --action: 1.125rem;
+  --unit: .5rem;
+  --gutter: clamp(1.25rem, 8vw, 10rem);
+  --gap: clamp(1.5rem, 5vh, 4rem);
+  --corner: .15rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--copy)/1.65 var(--body); }
+main {
+  min-height: 100vh; min-height: 100svh; display: grid;
+  align-content: center; padding: var(--gap) var(--gutter);
+  background: linear-gradient(90deg, var(--shadow), var(--veil) 36%, var(--air) 82%),
+              url("north.webp") center / cover;
+}
+section { width: min(22rem, 100%); min-width: 0; }
+h1 { margin: 0 0 var(--gap); }
+svg { display: block; width: 100%; }
+p { margin: var(--unit) 0; text-wrap: pretty; word-break: keep-all; }
+button {
+  background: var(--nadir-gold); color: var(--bg); border: none;
+  border-radius: var(--corner); width: 100%; padding: calc(1.5 * var(--unit));
+  min-height: 3.25rem; font: bold var(--action)/1.5 var(--body); cursor: pointer;
+}
+button:hover { background: var(--nadir-ivory); }
+button:focus-visible { outline: .16rem solid var(--ink); outline-offset: .25rem; }
+#status { margin-top: calc(2 * var(--unit)); }
+#note, #size { color: var(--muted); font-size: var(--small); }
+#size { font-family: var(--data), var(--body); letter-spacing: .04em; }
+progress { width: 100%; height: .65rem; accent-color: var(--accent); background: var(--line); }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+@media (max-width: 48rem) {
+  main { align-content: end; background: linear-gradient(var(--air), var(--veil) 40%, var(--shadow)), url("north.webp") 65% center / cover; }
+  section { margin-inline: auto; }
+  h1 { width: 80%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1><svg role="img" aria-label="NADIR" viewBox="0 0 1056 420"><defs><symbol id="nadirSeal" viewBox="0 0 320 220" stroke-linecap="butt" stroke-linejoin="miter">
+        <g transform="translate(160 100)" fill="none" stroke="var(--nadir-gold)" stroke-width="var(--nadir-line, 2.6)">
+            <path d="M-13.6 65.7 A72 72 0 1 1 13.6 65.7 M-123 -5H-25 M25 -5H123 M0 31V93"/>
+            <path d="M-60.9 -8.8 A61 61 0 0 1 48.2 -42.4" stroke-width="var(--nadir-hair, 1.6)"/>
+            <path d="M0 -48Q2 -9 34 -5Q2 -2 0 31Q-2 -2 -34 -5Q-2 -9 0 -48" stroke="none" fill="var(--nadir-ivory)"/>
+            <circle cx="0" cy="98" r="4.3" fill="var(--nadir-gold)" stroke="none"/>
+          </g>
+      </symbol>
+      <symbol id="nadirType" viewBox="0 0 1056 160" stroke="none">
+        <g transform="translate(23.5 10)" fill="var(--nadir-ivory)">
+            <path d="M0 140V0H12L110 118V0H122V140H110L12 22V140Z M226 140L293 0H306L373 140H355L299 21L242 140Z
+             M482 0H540C641 0 641 140 540 140H482Z M497 13V127H540C620 127 620 13 540 13Z M731 0H747V140H731Z
+             M874 140V0H944C1003 0 1005 77 953 84L1009 140H986L934 86H902V73H943C985 73 984 13 943 13H889V140Z"/>
+            <circle cx="299.5" cy="103" r="7.8" fill="var(--nadir-gold)"/>
+          </g>
+      </symbol>
+      <symbol id="nadirTitle" viewBox="0 0 1056 420">
+        <use href="#nadirSeal" x="368" width="320" height="220"/>
+        <use href="#nadirType" y="260" width="1056" height="160"/>
+      </symbol></defs><use href="#nadirTitle"/></svg></h1>
+    <p id="size">WEBGL 2 · 652 MB</p>
+    <button type="button" id="start" disabled>탐사 시작</button>
+    <progress hidden id="meter" aria-label="게임 다운로드"></progress>
+    <p role="status" id="status">여섯 지역을 자유롭게 탐사하세요.</p>
+    <p id="note">PC용 Chrome을 권장합니다. 처음에는 자료를 받고 장면을 준비하는 데 몇 분 걸릴 수 있습니다.</p>
+    <noscript>JavaScript가 필요합니다.</noscript>
+  </section>
+</main>
+<script src="loader.js"></script>
+</body>
+</html>
